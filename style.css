@@ -1,0 +1,1006 @@
+/* ==========================================================================
+   1. VARIÁVEIS GLOBAIS, PALETA DE CORES (PSICOLOGIA) E ACESSIBILIDADE (WCAG)
+   ========================================================================== */
+:root {
+    /* Modo Escuro (Padrão do seu protótipo Figma - Remete ao asfalto e fibra de carbono) */
+    --bg-main: #080808;          /* Preto profundo de alto contraste */
+    --bg-surface: #111111;       /* Cinza quase preto para cartões e painéis */
+    --bg-elevated: #18181B;      /* Tom para hover e caixas internas */
+    --text-primary: #FFFFFF;     /* Branco puro (Contraste 20:1 sobre #080808 -> Nível AAA WCAG) */
+    --text-secondary: #A1A1AA;   /* Cinza claro para legendas e metadados */
+    --border-color: #222225;     /* Linhas sutis que dividem as grades do layout */
+    
+    /* Vermelho Oficial Motorsport (Transmite velocidade, urgência e adrenalina) */
+    --accent-red: #E60000;
+    --accent-red-hover: #B80000;
+
+    /* Cores oficiais das construtoras (Detalhes nos cartões e tabelas) */
+    --color-mclaren: #FF8000;
+    --color-ferrari: #E60000;
+    --color-redbull: #1E41FF;
+    --color-mercedes: #00D2BE;
+
+    /* Tipografia e Tamanho Base (Controlado pelos botões A+ / A- no JS) */
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --base-size: 16px;
+}
+
+/* MODO CLARO (Ativado quando o usuário clica no botão de sol/lua) */
+[data-theme="light"] {
+    --bg-main: #F4F4F5;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #E4E4E7;
+    --text-primary: #09090B;
+    --text-secondary: #52525B;
+    --border-color: #D4D4D8;
+    --accent-red: #D00000;       /* Tom ajustado para manter contraste WCAG no fundo claro */
+}
+
+/* ==========================================================================
+   2. RESET E CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+* {
+    box-sizing: border-box; /* Faz padding e borda não estourarem a largura das caixas */
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--base-size);
+    scroll-behavior: smooth; /* Faz a rolagem até as âncoras (#pilotos, #topo) ser suave */
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   3. NAVBAR SUPERIOR (Tela 1 do Figma)
+   ========================================================================== */
+.navbar {
+    position: sticky;            /* Mantém o menu fixo no topo ao rolar a página */
+    top: 0;
+    z-index: 100;
+    display: flex;               /* Alinha logo, links e botões na mesma linha */
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 4%;
+    background-color: rgba(8, 8, 8, 0.95);
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(8px);
+}
+
+[data-theme="light"] .navbar {
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    font-size: 1.6rem;
+}
+
+.brand-flag {
+    background-color: var(--accent-red);
+    color: #FFFFFF;
+    padding: 0.1rem 0.55rem;
+    font-style: normal;
+}
+
+.brand .dot {
+    color: var(--accent-red);
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-primary);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.season-badge {
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    background-color: var(--accent-red);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.icon-btn {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.45rem 0.65rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.icon-btn:hover {
+    border-color: var(--accent-red);
+}
+
+.btn-login {
+    background-color: var(--accent-red);
+    color: #FFFFFF;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.btn-login:hover {
+    background-color: var(--accent-red-hover);
+}
+
+/* ==========================================================================
+   4. HERO / DESTAQUE PRINCIPAL E CONTAGEM REGRESSIVA (Tela 1 do Figma)
+   ========================================================================== */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    min-height: 78vh;
+    padding: 4rem 4%;
+    background: linear-gradient(to top, #080808 10%, rgba(8,8,8,0.65) 100%),
+                url('img/carrossel-largada.jpg') center/cover no-repeat;
+}
+
+[data-theme="light"] .hero {
+    background: linear-gradient(to top, #F4F4F5 15%, rgba(244,244,245,0.82) 100%),
+                url('img/carrossel-largada.jpg') center/cover no-repeat;
+}
+
+.badge-red {
+    background-color: var(--accent-red);
+    color: #FFFFFF;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 0.25rem 0.6rem;
+    text-transform: uppercase;
+}
+
+.meta-text {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    margin-left: 0.6rem;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 7vw, 6.2rem); /* Fonte responsiva gigante */
+    font-weight: 900;
+    font-style: italic;
+    line-height: 0.92;
+    margin: 1rem 0 1.5rem;
+    text-transform: uppercase;
+}
+
+.hero-title span {
+    color: var(--accent-red);
+}
+
+.hero-subtitle {
+    max-width: 480px;
+    color: var(--text-secondary);
+    border-left: 3px solid var(--accent-red);
+    padding-left: 1rem;
+    margin-bottom: 2rem;
+}
+
+.btn-explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.arrow-box {
+    background-color: #FFFFFF;
+    color: #080808;
+    padding: 0.6rem 0.8rem;
+    font-weight: 900;
+}
+
+/* Card do Próximo GP (Áustria) */
+.next-gp-card {
+    background-color: rgba(17, 17, 17, 0.9);
+    border-top: 1px solid var(--border-color);
+    padding: 1.2rem;
+    width: 280px;
+}
+
+[data-theme="light"] .next-gp-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--border-color);
+}
+
+.gp-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.live-tag {
+    color: var(--accent-red);
+    font-weight: 700;
+}
+
+.gp-country {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-style: italic;
+    margin-top: 0.3rem;
+}
+
+.gp-circuit {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.count-box {
+    background-color: var(--bg-elevated);
+    padding: 0.7rem;
+    text-align: center;
+}
+
+.count-box strong {
+    display: block;
+    font-size: 1.2rem;
+}
+
+.count-box span {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+}
+
+/* Faixa Vermelha Ticker */
+.news-ticker {
+    background-color: var(--accent-red);
+    color: #FFFFFF;
+    padding: 0.65rem 4%;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   5. CONTAINER PADRÃO E TÍTULOS DE SEÇÃO
+   ========================================================================== */
+.section-container {
+    max-width: 1320px;
+    margin: 5rem auto;
+    padding: 0 4%;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.kicker {
+    display: block;
+    color: var(--accent-red);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 0.4rem;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.section-title span {
+    color: var(--accent-red);
+}
+
+/* ==========================================================================
+   6. ÚLTIMAS NOTÍCIAS (Grid Assimétrico - Tela 2 do Figma)
+   ========================================================================== */
+.news-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Coluna principal 2x maior que a lateral */
+    gap: 1.5rem;
+}
+
+.news-card-main {
+    position: relative;
+    height: 450px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.news-card-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.news-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.95) 15%, transparent 70%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    color: #FFFFFF;
+}
+
+.news-overlay h3 {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-style: italic;
+    margin: 0.6rem 0;
+}
+
+.news-card-side {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.side-img-wrapper {
+    position: relative;
+    height: 220px;
+}
+
+.side-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.floating-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+}
+
+.side-content {
+    padding: 1.5rem;
+}
+
+.side-content h3 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-style: italic;
+    margin: 0.5rem 0;
+}
+
+.side-content p, .time-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   7. TABELA DO CAMPEONATO (Tela 3 do Figma)
+   ========================================================================== */
+.split-section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+}
+
+.section-desc {
+    color: var(--text-secondary);
+    margin: 1rem 0 2rem;
+    font-size: 0.9rem;
+}
+
+.tab-switcher {
+    display: inline-flex;
+    border: 1px solid var(--border-color);
+    padding: 0.25rem;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.6rem 1.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    background-color: var(--accent-red);
+    color: #FFFFFF;
+}
+
+.standings-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.standings-table th {
+    text-align: left;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.standings-table td {
+    padding: 1.1rem 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pos-num {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    width: 50px;
+}
+
+.driver-cell {
+    padding-left: 1rem !important;
+    border-left: 3px solid var(--accent-red);
+}
+
+.border-mclaren { border-left-color: var(--color-mclaren); }
+.border-redbull { border-left-color: var(--color-redbull); }
+.border-mercedes { border-left-color: var(--color-mercedes); }
+.border-ferrari { border-left-color: var(--color-ferrari); }
+
+.driver-cell strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-style: italic;
+}
+
+.driver-cell span {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+}
+
+.code-cell {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.pts-cell, .text-right {
+    text-align: right;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 900;
+}
+
+.table-footer {
+    text-align: right;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-top: 1rem;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   8. CARTÕES DE PILOTOS + BARRA DE PESQUISA (Tela 4 do Figma)
+   ========================================================================== */
+.search-bar input {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 0.65rem 1rem;
+    width: 260px;
+    font-size: 0.85rem;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: var(--accent-red);
+}
+
+.drivers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    border-top: 1px solid var(--border-color);
+    border-left: 1px solid var(--border-color);
+}
+
+.driver-card {
+    background-color: var(--bg-surface);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.5rem;
+    transition: background-color 0.2s;
+}
+
+.driver-card:hover {
+    background-color: var(--bg-elevated);
+}
+
+.driver-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.nat {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.big-number {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--border-color);
+    line-height: 0.8;
+}
+
+.driver-photo {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    margin: 1rem 0;
+    filter: contrast(1.05);
+}
+
+.team-line {
+    display: block;
+    width: 28px;
+    height: 3px;
+    margin-bottom: 0.8rem;
+}
+
+.bg-mclaren { background-color: var(--color-mclaren); }
+.bg-ferrari { background-color: var(--color-ferrari); }
+.bg-redbull { background-color: var(--color-redbull); }
+
+.first-name {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.last-name {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-style: italic;
+    line-height: 1.1;
+}
+
+.team-label {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    letter-spacing: 1.5px;
+}
+
+/* ==========================================================================
+   9. TODAS AS EQUIPES (Tela 5 do Figma)
+   ========================================================================== */
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 1.5rem;
+}
+
+.team-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-left-width: 4px;
+    padding: 1.8rem;
+}
+
+.border-left-mclaren { border-left-color: var(--color-mclaren); }
+.border-left-ferrari { border-left-color: var(--color-ferrari); }
+.border-left-redbull { border-left-color: var(--color-redbull); }
+.border-left-mercedes { border-left-color: var(--color-mercedes); }
+
+.team-card-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.team-card h3 {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-style: italic;
+    margin: 0.8rem 0 1.5rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.team-card-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.team-card-footer small {
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.team-card-footer p {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+   10. CALENDÁRIO DE CORRIDAS (Tela 6 do Figma)
+   ========================================================================== */
+.race-row {
+    display: grid;
+    grid-template-columns: 60px 120px 1fr 120px;
+    align-items: center;
+    padding: 1.4rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.highlight-row {
+    background-color: var(--bg-surface);
+    border-left: 3px solid var(--accent-red);
+}
+
+.round, .date {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.race-info strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-style: italic;
+}
+
+.race-info span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.status {
+    text-align: right;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+}
+
+.status-next {
+    color: var(--accent-red);
+}
+
+/* ==========================================================================
+   11. CURIOSIDADES & CARTÕES EXPLICATIVOS (Tela 7 do Figma)
+   ========================================================================== */
+.curiosities-section {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.curiosity-visual {
+    position: relative;
+    min-height: 450px;
+}
+
+.curiosity-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.2); /* Efeito preto e branco igual ao Figma */
+}
+
+.visual-caption {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-style: italic;
+    color: #FFFFFF;
+}
+
+.curiosity-list {
+    padding: 4rem 6%;
+}
+
+.curiosity-item {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.num-red {
+    color: var(--accent-red);
+    font-weight: 800;
+    font-size: 0.85rem;
+}
+
+.curiosity-item h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-style: italic;
+    margin-bottom: 0.4rem;
+}
+
+.curiosity-item p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   12. BANNER VERMELHO RÁDIO PADDOCK / CONTATO (Tela 8 do Figma)
+   ========================================================================== */
+.newsletter-banner {
+    background-color: var(--accent-red);
+    color: #FFFFFF;
+    padding: 4.5rem 4%;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.banner-kicker {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.banner-left h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+    font-style: italic;
+    line-height: 0.95;
+    margin-top: 0.8rem;
+}
+
+.banner-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.input-group {
+    display: flex;
+    gap: 0.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    padding-bottom: 0.5rem;
+}
+
+.banner-form input,
+.banner-form textarea {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    width: 100%;
+}
+
+.banner-form input::placeholder,
+.banner-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.banner-form input:focus,
+.banner-form textarea:focus {
+    outline: none;
+}
+
+.banner-form textarea {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 0.4rem 0;
+}
+
+.banner-form button {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   13. CARD DE LOGIN (Tela 9 do Figma)
+   ========================================================================== */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.login-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 3rem;
+    width: 100%;
+    max-width: 440px;
+}
+
+.login-icon {
+    background-color: var(--accent-red);
+    color: #FFFFFF;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.login-card h2 {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-style: italic;
+    margin: 0.3rem 0 0.6rem;
+}
+
+.login-card p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.8rem;
+}
+
+.login-card label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+.login-card input {
+    width: 100%;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 0.85rem;
+    margin-bottom: 1.2rem;
+}
+
+.btn-full-red {
+    width: 100%;
+    background-color: var(--accent-red);
+    color: #FFFFFF;
+    border: none;
+    padding: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+.btn-full-red:hover {
+    background-color: var(--accent-red-hover);
+}
+
+.forgot-link {
+    display: block;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    margin-top: 1.2rem;
+}
+
+/* ==========================================================================
+   14. RODAPÉ (Tela 8 do Figma)
+   ========================================================================== */
+.footer {
+    padding: 3rem 4%;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   15. RESPONSIVIDADE (Adaptação para Celulares e Tablets)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero { flex-direction: column; align-items: flex-start; gap: 2rem; }
+    .news-grid, .split-section, .curiosities-section, .newsletter-banner {
+        grid-template-columns: 1fr;
+    }
+    .teams-grid { grid-template-columns: 1fr; }
+}
