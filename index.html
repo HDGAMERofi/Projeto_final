@@ -5,19 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>F1 Apex | Portal de Fórmula 1</title>
-    <!-- Fontes do protótipo Figma -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,900;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Conecta o arquivo CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body id="topo">
 
-    <!-- =====================================================================
-         1. CABEÇALHO, NAVEGAÇÃO E CONTROLES DE ACESSIBILIDADE (WCAG)
-         ===================================================================== -->
+    <!-- 1. CABEÇALHO, NAVEGAÇÃO E CONTROLES DE ACESSIBILIDADE -->
     <header class="navbar">
         <div class="nav-left">
             <a href="#topo" class="brand">
@@ -38,7 +34,7 @@
         <div class="nav-right">
             <span class="season-badge"><span class="pulse-dot"></span> TEMPORADA 2026</span>
 
-            <!-- Botões de Acessibilidade (ganharão função no JS na Versão 3) -->
+            <!-- Botões de Acessibilidade -->
             <div class="a11y-controls" role="group" aria-label="Controles de Acessibilidade">
                 <button type="button" id="btn-diminuir-fonte" class="icon-btn" title="Diminuir Fonte">A-</button>
                 <button type="button" id="btn-aumentar-fonte" class="icon-btn" title="Aumentar Fonte">A+</button>
@@ -51,9 +47,7 @@
 
     <main>
 
-        <!-- =================================================================
-             2. CAPA PRINCIPAL (HERO) + PRÓXIMO GP (Layout Figma)
-             ================================================================= -->
+        <!-- 2. CAPA PRINCIPAL + PRÓXIMO GP -->
         <section class="hero">
             <div class="hero-content">
                 <div class="hero-meta">
@@ -65,7 +59,7 @@
                 <a href="#destaques" class="btn-explore">EXPLORAR <span class="arrow-box">↘</span></a>
             </div>
 
-            <!-- Contagem regressiva do Figma -->
+            <!-- Contagem regressiva -->
             <aside class="next-gp-card" aria-label="Próximo Grande Prêmio">
                 <div class="gp-header">
                     <span>PRÓXIMO GP</span>
@@ -81,18 +75,14 @@
             </aside>
         </section>
 
-        <!-- Faixa de notícias rápidas (Ticker Figma) -->
-        <div class="news-ticker">
-            <span>NOVO PACOTE AERODINÂMICO PARA SPIELBERG</span>
-            <span>▪</span>
-            <span>ÚLTIMA HORA</span>
-            <span>▪</span>
-            <span>REGULAMENTO 2026: MODO OVERTAKE E AERODINÂMICA ATIVA EM AÇÃO</span>
+        <!-- Faixa de notícias rápidas -->
+        <div class="news-ticker" aria-label="Últimas notícias">
+            <div class="ticker-track" id="tickerTrack">
+                NOVO PACOTE AERODINÂMICO PARA SPIELBERG &nbsp;▪&nbsp; ÚLTIMA HORA &nbsp;▪&nbsp; REGULAMENTO 2026: MODO OVERTAKE E AERODINÂMICA ATIVA EM AÇÃO &nbsp;▪&nbsp; LANDO NORRIS LIDERA O CAMPEONATO DE PILOTOS
+            </div>
         </div>
 
-        <!-- =================================================================
-             3. CARROSSEL DE DESTAQUES (Com suas imagens locais)
-             ================================================================= -->
+        <!--3. CARROSSEL DE DESTAQUES -->
         <section id="destaques" class="section-container" aria-label="Carrossel de Destaques da Temporada">
             <div class="section-header">
                 <div>
@@ -134,9 +124,7 @@
             </div>
         </section>
 
-        <!-- =================================================================
-             4. TABELA DO CAMPEONATO (Layout Figma)
-             ================================================================= -->
+        <!-- 4. TABELA DO CAMPEONATO -->
         <section id="campeonato" class="section-container split-section" aria-label="Classificação do Campeonato">
             <div class="split-left">
                 <span class="kicker">▪ CAMPEONATO</span>
@@ -149,7 +137,7 @@
             </div>
 
             <div class="split-right">
-                <table class="standings-table">
+                <table class="standings-table" id="tabela-pilotos">
                     <thead>
                         <tr>
                             <th>POS.</th>
@@ -197,13 +185,61 @@
                         </tr>
                     </tbody>
                 </table>
+
+                <table class="standings-table" id="tabela-equipes" hidden>
+                    <thead>
+                        <tr>
+                            <th>POS.</th>
+                            <th>EQUIPE / CONSTRUTOR</th>
+                            <th>CÓDIGO</th>
+                            <th class="text-right">PONTOS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="pos-num">01</td>
+                            <td class="driver-cell border-ferrari">
+                                <strong>SCUDERIA FERRARI</strong>
+                                <span>LECLERC • HAMILTON</span>
+                            </td>
+                            <td class="code-cell">FER</td>
+                            <td class="pts-cell">328</td>
+                        </tr>
+                        <tr>
+                            <td class="pos-num">02</td>
+                            <td class="driver-cell border-mclaren">
+                                <strong>MCLAREN FORMULA 1 TEAM</strong>
+                                <span>NORRIS • PIASTRI</span>
+                            </td>
+                            <td class="code-cell">MCL</td>
+                            <td class="pts-cell">310</td>
+                        </tr>
+                        <tr>
+                            <td class="pos-num">03</td>
+                            <td class="driver-cell border-redbull">
+                                <strong>ORACLE RED BULL RACING</strong>
+                                <span>VERSTAPPEN • Hadjar</span>
+                            </td>
+                            <td class="code-cell">RBR</td>
+                            <td class="pts-cell">245</td>
+                        </tr>
+                        <tr>
+                            <td class="pos-num">04</td>
+                            <td class="driver-cell border-mercedes">
+                                <strong>MERCEDES-AMG PETRONAS</strong>
+                                <span>RUSSELL • ANTONELLI</span>
+                            </td>
+                            <td class="code-cell">MER</td>
+                            <td class="pts-cell">212</td>
+                        </tr>
+                    </tbody>
+                </table>
+
                 <p class="table-footer">TEMPORADA 2026 • CLASSIFICAÇÃO GERAL 🏆</p>
             </div>
         </section>
 
-        <!-- =================================================================
-             5. CARTÕES DE PILOTOS + BARRA DE PESQUISA
-             ================================================================= -->
+        <!-- 5. CARTÕES DE PILOTOS + BARRA DE PESQUISA -->
         <section id="pilotos" class="section-container" aria-label="Cartões de Pilotos e Equipes">
             <div class="section-header">
                 <div>
@@ -277,9 +313,7 @@
             </div>
         </section>
 
-        <!-- =================================================================
-             6. TODAS AS EQUIPES (Layout Figma)
-             ================================================================= -->
+        <!-- 6. TODAS AS EQUIPES -->
         <section id="equipes" class="section-container" aria-label="Construtores 2026">
             <div class="section-header">
                 <div>
@@ -319,9 +353,7 @@
             </div>
         </section>
 
-        <!-- =================================================================
-             7. CARTÕES EXPLICATIVOS (Seu glossário técnico atualizado)
-             ================================================================= -->
+        <!-- 7. CARTÕES EXPLICATIVOS -->
         <section id="glossario" class="curiosities-section" aria-label="Cartões Explicativos sobre Fórmula 1">
             <div class="curiosity-visual">
                 <img src="img/carrossel-pitstop.jpg" alt="Engenharia de Fórmula 1 nos boxes">
@@ -368,9 +400,7 @@
             </div>
         </section>
 
-        <!-- =================================================================
-             8. SEÇÃO DE CONTATO COM FORMULÁRIO (Seu formulário + Visual Figma)
-             ================================================================= -->
+        <!-- 8. SEÇÃO DE CONTATO COM FORMULÁRIO -->
         <section id="contato" class="newsletter-banner" aria-label="Formulário de Contato">
             <div class="banner-left">
                 <span class="banner-kicker">✉ RÁDIO PADDOCK</span>
@@ -405,9 +435,7 @@
             </form>
         </section>
 
-        <!-- =================================================================
-             9. PÁGINA / SEÇÃO DE LOGIN (Layout Figma)
-             ================================================================= -->
+        <!-- 9. PÁGINA / SEÇÃO DE LOGIN -->
         <section id="login" class="section-container login-wrapper" aria-label="Área de Login">
             <div class="login-card">
                 <div class="login-icon">↪</div>
@@ -429,9 +457,7 @@
 
     </main>
 
-    <!-- =====================================================================
-         10. RODAPÉ
-         ===================================================================== -->
+    <!--10. RODAPÉ -->
     <footer class="footer">
         <div class="footer-top">
             <a href="#topo" class="brand">
@@ -452,5 +478,6 @@
         </div>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
