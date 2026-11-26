@@ -4,7 +4,7 @@ Projeto desenvolvido para a disciplina de Desenvolvimento de Interfaces (CEUB - 
 
 ---
 
-## Como o projeto foi construído (Passo a Passo)
+## Como o projeto foi construído
 
 ### 1. Protótipo no Figma e Identidade Visual
 Antes de ir para o código, montei o layout no Figma para definir a cara do site. Escolhi uma estética inspirada nas transmissões oficiais de automobilismo:
@@ -27,6 +27,8 @@ Com a estrutura pronta, criei o arquivo `style.css` para deixar o site fiel ao p
 ### 4. Interatividade com JavaScript (Próxima Etapa - Versão 3)
 Com o HTML e o CSS validados, a próxima etapa (`script.js`) é dar funcionalidade aos controles da tela: alternar a tabela entre Pilotos e Construtores, ativar os botões de modo claro/escuro e tamanho de fonte, filtrar os cartões de pilotos na barra de pesquisa, navegar pelos slides do carrossel e validar os formulários.
 
+### 5. Correção de Erros e Ajustes Finos (Apos Versão 3)
+
 ---
 
 ## Estrutura de Pastas
@@ -37,3 +39,12 @@ Com o HTML e o CSS validados, a próxima etapa (`script.js`) é dar funcionalida
 ├── style.css         # Estilização, variáveis de tema, responsividade e animações
 ├── script.js         # Interatividade (em desenvolvimento - V3)
 └── img/              # Imagens dos pilotos e destaques da temporada
+
+Como rodar o projeto
+Baixe ou clone este repositório.
+
+Abra o arquivo index.html diretamente em qualquer navegador (Chrome, Edge, Firefox) ou use a extensão Live Server no VS Code.
+
+Autor: Henrique Dantas Leal Ferreira
+
+Curso / Instituição: CEUB — 2/2026
