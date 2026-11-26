@@ -31,6 +31,17 @@ Com o HTML e o CSS validados, a próxima etapa (`script.js`) é dar funcionalida
 
 ---
 
+### Como rodar o projeto
+Baixe ou clone este repositório.
+
+Abra o arquivo index.html diretamente em qualquer navegador (Chrome, Edge, Firefox) ou use a extensão Live Server no VS Code.
+
+Autor: Henrique Dantas Leal Ferreira
+
+Curso / Instituição: CEUB — 2/2026
+
+---
+
 ## Estrutura de Pastas
 
 ```text
@@ -39,12 +50,3 @@ Com o HTML e o CSS validados, a próxima etapa (`script.js`) é dar funcionalida
 ├── style.css         # Estilização, variáveis de tema, responsividade e animações
 ├── script.js         # Interatividade (em desenvolvimento - V3)
 └── img/              # Imagens dos pilotos e destaques da temporada
-
-Como rodar o projeto
-Baixe ou clone este repositório.
-
-Abra o arquivo index.html diretamente em qualquer navegador (Chrome, Edge, Firefox) ou use a extensão Live Server no VS Code.
-
-Autor: Henrique Dantas Leal Ferreira
-
-Curso / Instituição: CEUB — 2/2026
