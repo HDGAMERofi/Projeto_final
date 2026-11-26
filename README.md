@@ -40,6 +40,8 @@ Com o HTML e o CSS validados, a próxima etapa (`script.js`) é dar funcionalida
 ├── script.js         # Interatividade (em desenvolvimento - V3)
 └── img/              # Imagens dos pilotos e destaques da temporada
 
+```text
+
 Como rodar o projeto
 Baixe ou clone este repositório.
 
