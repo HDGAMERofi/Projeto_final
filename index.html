@@ -37,7 +37,9 @@
             <!-- Botões de Acessibilidade -->
             <div class="a11y-controls" role="group" aria-label="Controles de Acessibilidade">
                 <button type="button" id="btn-diminuir-fonte" class="icon-btn" title="Diminuir Fonte">A-</button>
+                <button type="button" id="btn-resetar-fonte" class="icon-btn" title="Tamanho Padrão da Fonte">A</button>
                 <button type="button" id="btn-aumentar-fonte" class="icon-btn" title="Aumentar Fonte">A+</button>
+                <button type="button" id="btn-contraste" class="icon-btn" title="Alternar Alto Contraste" aria-label="Alternar Alto Contraste">◐</button>
                 <button type="button" id="btn-tema" class="icon-btn" aria-label="Alternar Modo Claro / Escuro">☀️</button>
             </div>
 
@@ -78,7 +80,21 @@
         <!-- Faixa de notícias rápidas -->
         <div class="news-ticker" aria-label="Últimas notícias">
             <div class="ticker-track" id="tickerTrack">
-                NOVO PACOTE AERODINÂMICO PARA SPIELBERG &nbsp;▪&nbsp; ÚLTIMA HORA &nbsp;▪&nbsp; REGULAMENTO 2026: MODO OVERTAKE E AERODINÂMICA ATIVA EM AÇÃO &nbsp;▪&nbsp; LANDO NORRIS LIDERA O CAMPEONATO DE PILOTOS
+                <div class="ticker-content">
+                    <span>NOVO PACOTE AERODINÂMICO PARA PROXIMO GP &nbsp;▪&nbsp;</span>
+                    <span>REGULAMENTO 2026: MODO OVERTAKE E AERODINÂMICA ATIVA EM AÇÃO &nbsp;▪&nbsp;</span>
+                    <span>KIMI ANTONELLI LIDERA É CAMPEÃO MUNDIAL AOS 20 ANOS &nbsp;▪&nbsp;</span>
+                    <span>FERRARI ASSUME A PONTA NOS CONSTRUTORES COM LECLERC E HAMILTON &nbsp;▪&nbsp;</span>
+                    <span>TELEMETRIA AO VIVO(Simulação): COMPOSTOS MACIOS GARANTEM RECORDE NO SETOR 2 &nbsp;▪&nbsp;</span>
+                </div>
+                <!-- Cópia idêntica para emendar o final no começo sem buraco -->
+                <div class="ticker-content" aria-hidden="true">
+                    <span>NOVO PACOTE AERODINÂMICO PARA PROXIMO GP &nbsp;▪&nbsp;</span>
+                    <span>REGULAMENTO 2026: MODO OVERTAKE E AERODINÂMICA ATIVA EM AÇÃO &nbsp;▪&nbsp;</span>
+                    <span>KIMI ANTONELLI LIDERA É CAMPEÃO MUNDIAL AOS 20 ANOS &nbsp;▪&nbsp;</span>
+                    <span>FERRARI ASSUME A PONTA NOS CONSTRUTORES COM LECLERC E HAMILTON &nbsp;▪&nbsp;</span>
+                    <span>TELEMETRIA AO VIVO(Simulação): COMPOSTOS MACIOS GARANTEM RECORDE NO SETOR 2 &nbsp;▪&nbsp;</span>
+                </div>
             </div>
         </div>
 
@@ -256,7 +272,7 @@
 
             <div class="drivers-grid">
                 <!-- Cartão 1: Max Verstappen / Red Bull -->
-                <article class="driver-card" data-name="Max Verstappen Oracle Red Bull Racing RB22">
+                <article class="driver-card card-redbull" data-name="Max Verstappen Oracle Red Bull Racing RB22">
                     <div class="driver-card-top">
                         <span class="nat">NED</span>
                         <span class="big-number">03</span>
@@ -270,7 +286,7 @@
                 </article>
 
                 <!-- Cartão 2: Charles Leclerc / Ferrari -->
-                <article class="driver-card" data-name="Charles Leclerc Scuderia Ferrari SF-26">
+                <article class="driver-card card-ferrari" data-name="Charles Leclerc Scuderia Ferrari SF-26">
                     <div class="driver-card-top">
                         <span class="nat">MON</span>
                         <span class="big-number">16</span>
@@ -284,7 +300,7 @@
                 </article>
 
                 <!-- Cartão 3: Lewis Hamilton / Ferrari -->
-                <article class="driver-card" data-name="Lewis Hamilton Scuderia Ferrari SF-26">
+                <article class="driver-card card-ferrari" data-name="Lewis Hamilton Scuderia Ferrari SF-26">
                     <div class="driver-card-top">
                         <span class="nat">GBR</span>
                         <span class="big-number">44</span>
@@ -298,7 +314,7 @@
                 </article>
 
                 <!-- Cartão 4: Lando Norris / McLaren -->
-                <article class="driver-card" data-name="Lando Norris McLaren Formula 1 Team MCL40">
+                <article class="driver-card card-mclaren" data-name="Lando Norris McLaren Formula 1 Team MCL40">
                     <div class="driver-card-top">
                         <span class="nat">GBR</span>
                         <span class="big-number">01</span>

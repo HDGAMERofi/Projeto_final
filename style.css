@@ -37,6 +37,28 @@
     --accent-red: #D00000;
 }
 
+/* MODO ALTO CONTRASTE */
+[data-theme="high-contrast"] {
+    --bg-main: #000000;
+    --bg-surface: #000000;
+    --bg-elevated: #141414;
+    --text-primary: #FFFFFF;
+    --text-secondary: #FFFF00;
+    --border-color: #FFFFFF;
+    --number-muted: #FFFF00;
+    --accent-red: #FFFF00;
+    --accent-red-hover: #E6E600;
+}
+
+[data-theme="high-contrast"] .badge-red,
+[data-theme="high-contrast"] .btn-login,
+[data-theme="high-contrast"] .btn-full-red,
+[data-theme="high-contrast"] .news-ticker,
+[data-theme="high-contrast"] .tab-btn.active,
+[data-theme="high-contrast"] .auth-tab-btn.active {
+    color: #000000;
+}
+
 /* 2. RESET E CONFIGURAÇÕES GERAIS */
 * {
     box-sizing: border-box;
@@ -47,6 +69,7 @@
 html {
     font-size: var(--base-size);
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
@@ -347,20 +370,34 @@ a {
 .news-ticker {
     background-color: var(--accent-red);
     color: #FFFFFF;
-    padding: 0.65rem 0;
+    padding: 0.7rem 0;
     overflow: hidden;
     white-space: nowrap;
     position: relative;
+    border-top: 1px solid transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.news-ticker:hover {
+    background-color: var(--accent-red-hover);
+    border-color: #FFFFFF;
+    box-shadow: 0 0 18px rgba(230, 0, 0, 0.55);
 }
 
 .ticker-track {
-    display: inline-block;
-    padding-left: 100%;
+    display: flex;
+    width: max-content;
     font-family: var(--font-display);
     font-weight: 800;
     font-style: italic;
     letter-spacing: 1.5px;
-    animation: ticker-scroll 22s linear infinite;
+    animation: ticker-scroll 28s linear infinite;
+}
+
+.ticker-content {
+    display: flex;
+    padding-right: 0.5rem;
 }
 
 .news-ticker:hover .ticker-track {
@@ -369,7 +406,7 @@ a {
 
 @keyframes ticker-scroll {
     0%   { transform: translateX(0); }
-    100% { transform: translateX(-100%); }
+    100% { transform: translateX(-50%); }
 }
 
 /* 5. CONTAINER PADRÃO E TÍTULOS DE SEÇÃO */
@@ -688,6 +725,15 @@ a {
     line-height: 0.8;
     transition: color 0.25s ease;
 }
+
+.card-redbull .nat,
+.card-redbull .big-number { color: #4D6BFF; }
+
+.card-ferrari .nat,
+.card-ferrari .big-number { color: var(--color-ferrari); }
+
+.card-mclaren .nat,
+.card-mclaren .big-number { color: var(--color-mclaren); }
 
 .driver-card:hover .big-number {
     color: var(--accent-red);
