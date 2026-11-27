@@ -703,6 +703,25 @@ a {
     z-index: 2;
 }
 
+.big-number {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--number-muted);
+    line-height: 0.8;
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+.driver-card:hover .big-number {
+    transform: scale(1.08);
+}
+
+.card-redbull:hover { border-color: #4D6BFF; }
+.card-ferrari:hover { border-color: var(--color-ferrari); }
+.card-mclaren:hover { border-color: var(--color-mclaren); }
+
 .driver-card-top {
     display: flex;
     justify-content: space-between;
@@ -716,15 +735,6 @@ a {
     letter-spacing: 1px;
 }
 
-.big-number {
-    font-family: var(--font-display);
-    font-size: 2.8rem;
-    font-weight: 900;
-    font-style: italic;
-    color: var(--number-muted);
-    line-height: 0.8;
-    transition: color 0.25s ease;
-}
 
 .card-redbull .nat,
 .card-redbull .big-number { color: #4D6BFF; }
