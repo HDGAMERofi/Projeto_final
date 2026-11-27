@@ -82,7 +82,7 @@
             </div>
         </div>
 
-        <!--3. CARROSSEL DE DESTAQUES -->
+        <!-- 3. CARROSSEL DE DESTAQUES -->
         <section id="destaques" class="section-container" aria-label="Carrossel de Destaques da Temporada">
             <div class="section-header">
                 <div>
@@ -116,7 +116,7 @@
                         <img src="img/carrossel-pitstop.jpg" alt="Mecânicos realizando troca rápida de pneus durante um pit stop">
                     </div>
                     <div class="side-content">
-                        <span class="time-text">ESTRATEGIA</span>
+                        <span class="time-text">ESTRATÉGIA</span>
                         <h3>A Precisão dos Pit Stops</h3>
                         <p>Como equipes trocam quatro pneus em menos de 2 segundos sob pressão extrema.</p>
                     </div>
@@ -218,7 +218,7 @@
                             <td class="pos-num">03</td>
                             <td class="driver-cell border-redbull">
                                 <strong>ORACLE RED BULL RACING</strong>
-                                <span>VERSTAPPEN • Hadjar</span>
+                                <span>VERSTAPPEN • HADJAR</span>
                             </td>
                             <td class="code-cell">RBR</td>
                             <td class="pts-cell">245</td>
@@ -401,63 +401,128 @@
         </section>
 
         <!-- 8. SEÇÃO DE CONTATO COM FORMULÁRIO -->
-        <section id="contato" class="newsletter-banner" aria-label="Formulário de Contato">
-            <div class="banner-left">
-                <span class="banner-kicker">✉ RÁDIO PADDOCK</span>
-                <h2>FALE COM A EQUIPE DO PADDOCK.</h2>
-                <p style="margin-top: 1rem;">Envie dúvidas, sugestões de pautas ou comentários sobre o campeonato.</p>
+        <section id="contato" class="section-container contact-section" aria-label="Formulário de Contato">
+            <div class="contact-card">
+                <div class="contact-info">
+                    <span class="kicker">✉ RÁDIO PADDOCK • COMUNICAÇÃO</span>
+                    <h2 class="section-title">FALE COM A EQUIPE DO <span>PADDOCK.</span></h2>
+                    <p class="section-desc">Envie dúvidas, sugestões de pautas, credenciamento de imprensa ou comentários sobre a temporada 2026.</p>
+
+                    <div class="contact-channels">
+                        <div class="channel-item">
+                            <strong>E-MAIL REDAÇÃO</strong>
+                            <span>contato@f1apex.com.br</span>
+                        </div>
+                        <div class="channel-item">
+                            <strong>TELEFONE / WHATSAPP</strong>
+                            <span>+55 (61) 99999-2026</span>
+                        </div>
+                        <div class="channel-item">
+                            <strong>SEDE EDITORIAL</strong>
+                            <span>Brasília, DF • Brasil</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="contact-form" action="#" method="post">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome">NOME COMPLETO:</label>
+                            <input type="text" id="nome" name="nome" required placeholder="Digite seu nome">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-MAIL:</label>
+                            <input type="email" id="email" name="email" required placeholder="exemplo@email.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefone">TELEFONE / WHATSAPP (OPCIONAL):</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="(61) 99999-9999">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="assunto">ASSUNTO:</label>
+                            <select id="assunto" name="assunto">
+                                <option value="sugestao">Sugestão de Pauta</option>
+                                <option value="duvida">Dúvida Técnica / Regulamento</option>
+                                <option value="parceria">Parceria / Imprensa</option>
+                                <option value="outro">Outro Assunto</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="equipe-favorita">EQUIPE FAVORITA:</label>
+                        <select id="equipe-favorita" name="equipe">
+                            <option value="ferrari">Scuderia Ferrari</option>
+                            <option value="redbull">Oracle Red Bull Racing</option>
+                            <option value="mercedes">Mercedes-AMG Petronas</option>
+                            <option value="mclaren">McLaren Formula 1 Team</option>
+                            <option value="outra">Outra</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">MENSAGEM:</label>
+                        <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Escreva sua mensagem para o paddock..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-full-red">ENVIAR MENSAGEM →</button>
+                </form>
             </div>
-
-            <form id="contactForm" class="banner-form" action="#" method="post">
-                <div class="input-group">
-                    <label for="nome" hidden>Nome Completo:</label>
-                    <input type="text" id="nome" name="nome" required placeholder="Digite seu nome">
-
-                    <label for="email" hidden>E-mail:</label>
-                    <input type="email" id="email" name="email" required placeholder="exemplo@email.com">
-                </div>
-
-                <div>
-                    <label for="equipe-favorita" style="font-size: 0.75rem; font-weight: 700;">EQUIPE FAVORITA:</label>
-                    <select id="equipe-favorita" name="equipe" style="width: 100%; padding: 0.5rem; margin-top: 0.3rem; background: #111; color: #fff; border: 1px solid #fff;">
-                        <option value="ferrari">Scuderia Ferrari</option>
-                        <option value="redbull">Red Bull Racing</option>
-                        <option value="mercedes">Mercedes-AMG</option>
-                        <option value="mclaren">McLaren</option>
-                        <option value="outra">Outra</option>
-                    </select>
-                </div>
-
-                <label for="mensagem" hidden>Mensagem:</label>
-                <textarea id="mensagem" name="mensagem" rows="3" required placeholder="Escreva sua mensagem..."></textarea>
-
-                <button type="submit" style="text-align: right; font-size: 0.9rem;">ENVIAR MENSAGEM →</button>
-            </form>
         </section>
 
-        <!-- 9. PÁGINA / SEÇÃO DE LOGIN -->
-        <section id="login" class="section-container login-wrapper" aria-label="Área de Login">
+        <!-- 9. PÁGINA / SEÇÃO DE LOGIN E REGISTRO -->
+        <section id="login" class="section-container login-wrapper" aria-label="Área de Login e Cadastro">
             <div class="login-card">
                 <div class="login-icon">↪</div>
                 <span class="kicker">▪ ACESSO RESTRITO</span>
                 <h2>ÁREA DO FÃ / TELEMETRIA</h2>
-                <p>Entre no Paddock para acompanhar os dados da temporada 2026.</p>
+                <p>Entre no Paddock ou crie sua conta para acompanhar os dados da temporada 2026.</p>
 
+                <!-- Abas para alternar entre Login e Registrar-se -->
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" class="auth-tab-btn active" id="btn-aba-login" role="tab" aria-selected="true">ENTRAR</button>
+                    <button type="button" class="auth-tab-btn" id="btn-aba-registro" role="tab" aria-selected="false">REGISTRAR-SE</button>
+                </div>
+
+                <!-- Formulário 1: Login -->
                 <form id="loginForm" action="#" method="post">
-                    <label for="usuario-login">E-MAIL OU USUÁRIO:</label>
-                    <input type="text" id="usuario-login" name="usuario" required placeholder="voce@email.com">
+                    <label for="usuario-login">E-MAIL:</label>
+                    <input type="email" id="usuario-login" name="email" required placeholder="voce@email.com">
 
                     <label for="senha-login">SENHA:</label>
                     <input type="password" id="senha-login" name="senha" required placeholder="Sua senha">
 
+                    <div class="login-options">
+                        <button type="button" id="btn-esqueci-senha" class="forgot-btn">ESQUECI MINHA SENHA</button>
+                    </div>
+
                     <button type="submit" class="btn-full-red">ENTRAR NO PADDOCK →</button>
+                </form>
+
+                <!-- Formulário 2: Registrar-se (Oculto até clicar na aba REGISTRAR-SE) -->
+                <form id="registerForm" action="#" method="post" hidden>
+                    <label for="nome-registro">NOME COMPLETO:</label>
+                    <input type="text" id="nome-registro" name="nome" required placeholder="Seu nome">
+
+                    <label for="email-registro">E-MAIL:</label>
+                    <input type="email" id="email-registro" name="email" required placeholder="voce@email.com">
+
+                    <label for="senha-registro">CRIAR SENHA:</label>
+                    <input type="password" id="senha-registro" name="senha" minlength="6" required placeholder="Mínimo 6 caracteres">
+
+                    <button type="submit" class="btn-full-red">CRIAR CONTA NO PADDOCK →</button>
                 </form>
             </div>
         </section>
 
     </main>
 
-    <!--10. RODAPÉ -->
+    <!-- 10. RODAPÉ -->
     <footer class="footer">
         <div class="footer-top">
             <a href="#topo" class="brand">
