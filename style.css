@@ -6,7 +6,8 @@
     --bg-elevated: #18181B;     
     --text-primary: #FFFFFF;
     --text-secondary: #A1A1AA; 
-    --border-color: #222225;   
+    --border-color: #27272A;
+    --number-muted: #71717A; 
     
     /* Vermelho Oficial Motorsport */
     --accent-red: #E60000;
@@ -32,19 +33,20 @@
     --text-primary: #09090B;
     --text-secondary: #52525B;
     --border-color: #D4D4D8;
+    --number-muted: #52525B; /* Contraste alto no tema claro */
     --accent-red: #D00000;
 }
 
 /* 2. RESET E CONFIGURAÇÕES GERAIS */
 * {
-    box-sizing: border-box; /* Faz padding e borda não estourarem */
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
 html {
     font-size: var(--base-size);
-    scroll-behavior: smooth; /* Faz a rolagem até as âncoras ser suave */
+    scroll-behavior: smooth;
 }
 
 body {
@@ -62,10 +64,10 @@ a {
 
 /* 3. NAVBAR SUPERIOR */
 .navbar {
-    position: sticky; /* Mantém o menu fixo no topo ao rolar a página */
+    position: sticky;
     top: 0;
     z-index: 100;
-    display: flex; /* Alinha logo, links e botões na mesma linha */
+    display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 1rem 4%;
@@ -108,9 +110,31 @@ a {
     color: var(--text-secondary);
 }
 
+.nav-links a {
+    position: relative;
+    padding-bottom: 0.25rem;
+    transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-red);
+    transition: width 0.25s ease;
+}
+
 .nav-links a:hover,
 .nav-links a.active {
     color: var(--text-primary);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
 }
 
 .nav-right {
@@ -144,10 +168,13 @@ a {
     cursor: pointer;
     font-size: 0.8rem;
     font-weight: 700;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .icon-btn:hover {
     border-color: var(--accent-red);
+    background-color: var(--bg-elevated);
+    transform: translateY(-2px);
 }
 
 .btn-login {
@@ -157,10 +184,13 @@ a {
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 1px;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-login:hover {
     background-color: var(--accent-red-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(230, 0, 0, 0.35);
 }
 
 /* 4. DESTAQUE PRINCIPAL E CONTAGEM REGRESSIVA */
@@ -198,7 +228,7 @@ a {
 
 .hero-title {
     font-family: var(--font-display);
-    font-size: clamp(3.5rem, 7vw, 6.2rem); /* Fonte gigante */
+    font-size: clamp(3.5rem, 7vw, 6.2rem);
     font-weight: 900;
     font-style: italic;
     line-height: 0.92;
@@ -225,6 +255,12 @@ a {
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 2px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.btn-explore:hover {
+    color: var(--accent-red);
+    transform: translateX(4px);
 }
 
 .arrow-box {
@@ -232,14 +268,26 @@ a {
     color: #080808;
     padding: 0.6rem 0.8rem;
     font-weight: 900;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Card do Próximo GP Áustria */
+.btn-explore:hover .arrow-box {
+    background-color: var(--accent-red);
+    color: #FFFFFF;
+}
+
+/* Card do Próximo GP */
 .next-gp-card {
     background-color: rgba(17, 17, 17, 0.9);
-    border-top: 1px solid var(--border-color);
+    border: 1px solid var(--border-color);
     padding: 1.2rem;
     width: 280px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.next-gp-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-red);
 }
 
 [data-theme="light"] .next-gp-card {
@@ -320,7 +368,7 @@ a {
 }
 
 @keyframes ticker-scroll {
-    0% { transform: translateX(0); }
+    0%   { transform: translateX(0); }
     100% { transform: translateX(-100%); }
 }
 
@@ -365,21 +413,39 @@ a {
 /* 6. ÚLTIMAS NOTÍCIAS */
 .news-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr; /* Coluna principal */
+    grid-template-columns: 2fr 1fr;
     gap: 1.5rem;
+}
+
+.news-card-main,
+.news-card-side {
+    border: 1px solid var(--border-color);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.news-card-main:hover,
+.news-card-side:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-red);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .news-card-main {
     position: relative;
     height: 450px;
     overflow: hidden;
-    border: 1px solid var(--border-color);
 }
 
 .news-card-main img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.news-card-main:hover img,
+.news-card-side:hover .side-img-wrapper img {
+    transform: scale(1.03);
 }
 
 .news-overlay {
@@ -402,26 +468,29 @@ a {
 
 .news-card-side {
     background-color: var(--bg-surface);
-    border: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
 .side-img-wrapper {
     position: relative;
     height: 220px;
+    overflow: hidden;
 }
 
 .side-img-wrapper img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.4s ease;
 }
 
 .floating-badge {
     position: absolute;
     top: 1rem;
     left: 1rem;
+    z-index: 2;
 }
 
 .side-content {
@@ -468,6 +537,12 @@ a {
     font-weight: 700;
     letter-spacing: 1px;
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tab-btn:hover:not(.active) {
+    color: var(--text-primary);
+    background-color: var(--bg-elevated);
 }
 
 .tab-btn.active {
@@ -487,6 +562,14 @@ a {
     letter-spacing: 1px;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--border-color);
+}
+
+.standings-table tbody tr {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.standings-table tbody tr:hover {
+    background-color: var(--bg-elevated);
 }
 
 .standings-table td {
@@ -543,8 +626,7 @@ a {
     letter-spacing: 1px;
 }
 
-/* 
-   8. CARTÕES DE PILOTOS + BARRA DE PESQUISA */
+/* 8. CARTÕES DE PILOTOS + BARRA DE PESQUISA  */
 .search-bar input {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
@@ -552,30 +634,36 @@ a {
     padding: 0.65rem 1rem;
     width: 260px;
     font-size: 0.85rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .search-bar input:focus {
     outline: none;
     border-color: var(--accent-red);
+    box-shadow: 0 0 0 2px rgba(230, 0, 0, 0.25);
 }
 
 .drivers-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    border-top: 1px solid var(--border-color);
-    border-left: 1px solid var(--border-color);
+    gap: 1px;
+    background-color: var(--border-color);
+    border: 1px solid var(--border-color);
 }
 
 .driver-card {
     background-color: var(--bg-surface);
-    border-right: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
     padding: 1.5rem;
-    transition: background-color 0.2s;
+    border: 1px solid transparent;
+    transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .driver-card:hover {
     background-color: var(--bg-elevated);
+    border-color: var(--accent-red);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    z-index: 2;
 }
 
 .driver-card-top {
@@ -586,6 +674,7 @@ a {
 
 .nat {
     font-size: 0.72rem;
+    font-weight: 700;
     color: var(--text-secondary);
     letter-spacing: 1px;
 }
@@ -595,8 +684,13 @@ a {
     font-size: 2.8rem;
     font-weight: 900;
     font-style: italic;
-    color: var(--border-color);
+    color: var(--number-muted);
     line-height: 0.8;
+    transition: color 0.25s ease;
+}
+
+.driver-card:hover .big-number {
+    color: var(--accent-red);
 }
 
 .driver-photo {
@@ -606,6 +700,11 @@ a {
     object-position: top center;
     margin: 1rem 0;
     filter: contrast(1.05);
+    transition: transform 0.3s ease;
+}
+
+.driver-card:hover .driver-photo {
+    transform: scale(1.02);
 }
 
 .team-line {
@@ -613,6 +712,11 @@ a {
     width: 28px;
     height: 3px;
     margin-bottom: 0.8rem;
+    transition: width 0.25s ease;
+}
+
+.driver-card:hover .team-line {
+    width: 54px;
 }
 
 .bg-mclaren { background-color: var(--color-mclaren); }
@@ -640,10 +744,10 @@ a {
     letter-spacing: 1.5px;
 }
 
-/* 9. EQUIPES PRINCIPAIS */
+/* 9. TODAS AS EQUIPES  */
 .teams-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
     gap: 1.5rem;
 }
 
@@ -652,6 +756,13 @@ a {
     border: 1px solid var(--border-color);
     border-left-width: 4px;
     padding: 1.8rem;
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.team-card:hover {
+    background-color: var(--bg-elevated);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
 }
 
 .border-left-mclaren { border-left-color: var(--color-mclaren); }
@@ -694,50 +805,7 @@ a {
     margin-top: 0.2rem;
 }
 
-/* 10. CALENDÁRIO DE CORRIDAS */
-.race-row {
-    display: grid;
-    grid-template-columns: 60px 120px 1fr 120px;
-    align-items: center;
-    padding: 1.4rem 1rem;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.highlight-row {
-    background-color: var(--bg-surface);
-    border-left: 3px solid var(--accent-red);
-}
-
-.round, .date {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-}
-
-.race-info strong {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-style: italic;
-}
-
-.race-info span {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-}
-
-.status {
-    text-align: right;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: var(--text-secondary);
-}
-
-.status-next {
-    color: var(--accent-red);
-}
-
-/* 11. CURIOSIDADES & CARTÕES EXPLICATIVOS */
+/* 10. CURIOSIDADES & CARTÕES EXPLICATIVOS */
 .curiosities-section {
     display: grid;
     grid-template-columns: 1fr 1.2fr;
@@ -785,7 +853,17 @@ a {
 .curiosity-item {
     display: flex;
     gap: 1.5rem;
-    margin-top: 2rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.curiosity-item:hover {
+    background-color: var(--bg-elevated);
+    border-color: var(--border-color);
+    border-left: 3px solid var(--accent-red);
+    transform: translateX(4px);
 }
 
 .num-red {
@@ -806,81 +884,83 @@ a {
     color: var(--text-secondary);
 }
 
-/* 12. BANNER VERMELHO RÁDIO PADDOCK / CONTATO */
-.newsletter-banner {
-    background-color: var(--accent-red);
-    color: #FFFFFF;
-    padding: 4.5rem 4%;
+/* 11. SEÇÃO DE CONTATO / RÁDIO PADDOCK */
+.contact-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--accent-red);
+    padding: 3rem;
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: 1fr 1.3fr;
     gap: 3rem;
-    align-items: center;
+    align-items: start;
 }
 
-.banner-kicker {
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    font-weight: 700;
-}
-
-.banner-left h2 {
-    font-family: var(--font-display);
-    font-size: clamp(2.5rem, 4.5vw, 3.8rem);
-    font-style: italic;
-    line-height: 0.95;
-    margin-top: 0.8rem;
-}
-
-.banner-form {
+.contact-channels {
+    margin-top: 2rem;
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
 }
 
-.input-group {
+.channel-item strong {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    color: var(--accent-red);
+}
+
+.channel-item span {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.contact-form {
     display: flex;
-    gap: 0.8rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-    padding-bottom: 0.5rem;
+    flex-direction: column;
+    gap: 1.1rem;
 }
 
-.banner-form input,
-.banner-form textarea {
-    background: transparent;
-    border: none;
-    color: #FFFFFF;
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    width: 100%;
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
 }
 
-.banner-form input::placeholder,
-.banner-form textarea::placeholder {
-    color: rgba(255, 255, 255, 0.8);
-}
-
-.banner-form input:focus,
-.banner-form textarea:focus {
-    outline: none;
-}
-
-.banner-form textarea {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-    padding: 0.4rem 0;
-}
-
-.banner-form button {
-    background: transparent;
-    border: none;
-    color: #FFFFFF;
-    font-weight: 800;
-    font-size: 0.8rem;
+.form-group label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
     letter-spacing: 1px;
-    cursor: pointer;
-    white-space: nowrap;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
 }
 
-/* 13. CARD DE LOGIN */
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 0.8rem 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent-red);
+    box-shadow: 0 0 0 2px rgba(230, 0, 0, 0.2);
+}
+
+/* 12. CARD DE LOGIN E REGISTRO */
 .login-wrapper {
     display: flex;
     justify-content: center;
@@ -916,7 +996,37 @@ a {
 .login-card p {
     font-size: 0.88rem;
     color: var(--text-secondary);
-    margin-bottom: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Abas Entrar / Registrar-se */
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+}
+
+.auth-tab-btn {
+    background-color: var(--bg-main);
+    color: var(--text-secondary);
+    border: none;
+    padding: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.auth-tab-btn:hover:not(.active) {
+    color: var(--text-primary);
+    background-color: var(--bg-elevated);
+}
+
+.auth-tab-btn.active {
+    background-color: var(--accent-red);
+    color: #FFFFFF;
 }
 
 .login-card label {
@@ -935,6 +1045,35 @@ a {
     color: var(--text-primary);
     padding: 0.85rem;
     margin-bottom: 1.2rem;
+    transition: border-color 0.2s ease;
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: var(--accent-red);
+}
+
+.login-options {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -0.6rem;
+    margin-bottom: 1.2rem;
+}
+
+.forgot-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.forgot-btn:hover {
+    color: var(--accent-red);
+    text-decoration: underline;
 }
 
 .btn-full-red {
@@ -947,22 +1086,16 @@ a {
     letter-spacing: 1.5px;
     cursor: pointer;
     margin-top: 0.5rem;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-full-red:hover {
     background-color: var(--accent-red-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(230, 0, 0, 0.35);
 }
 
-.forgot-link {
-    display: block;
-    text-align: center;
-    font-size: 0.72rem;
-    color: var(--text-secondary);
-    letter-spacing: 1px;
-    margin-top: 1.2rem;
-}
-
-/* 14. RODAPÉ */
+/* 13. RODAPÉ */
 .footer {
     padding: 3rem 4%;
     border-top: 1px solid var(--border-color);
@@ -983,6 +1116,11 @@ a {
     color: var(--text-secondary);
 }
 
+.footer-links a:hover,
+.footer-bottom a:hover {
+    color: var(--accent-red);
+}
+
 .footer-bottom {
     display: flex;
     justify-content: space-between;
@@ -992,12 +1130,13 @@ a {
     letter-spacing: 1px;
 }
 
-/* 15. RESPONSIVIDADE */
+/* 14. RESPONSIVIDADE */
 @media (max-width: 900px) {
     .nav-links { display: none; }
     .hero { flex-direction: column; align-items: flex-start; gap: 2rem; }
-    .news-grid, .split-section, .curiosities-section, .newsletter-banner {
+    .news-grid, .split-section, .curiosities-section, .contact-card {
         grid-template-columns: 1fr;
     }
+    .form-row { grid-template-columns: 1fr; }
     .teams-grid { grid-template-columns: 1fr; }
 }
