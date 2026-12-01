@@ -447,103 +447,103 @@ a {
     color: var(--accent-red);
 }
 
-/* 6. ÚLTIMAS NOTÍCIAS */
-.news-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 1.5rem;
-}
-
-.news-card-main,
-.news-card-side {
-    border: 1px solid var(--border-color);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.news-card-main:hover,
-.news-card-side:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent-red);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-
-.news-card-main {
+/* 6. DESTAQUES DA TEMPORADA */
+.carousel-viewport {
     position: relative;
-    height: 450px;
     overflow: hidden;
+    padding: 0.5rem 0;
 }
 
-.news-card-main img {
+.carousel-viewport::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 100%;
+    background: linear-gradient(to right, transparent, var(--bg-main));
+    pointer-events: none;
+    z-index: 3;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 1.5rem;
+    transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.carousel-slide {
+    position: relative;
+    flex: 0 0 58%;
+    min-height: 410px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.78;
+    transition: transform 0.35s ease, border-color 0.35s ease, opacity 0.35s ease;
+}
+
+.carousel-slide:not(.active) {
+    flex: 0 0 34%;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    border-color: var(--accent-red);
+}
+
+.carousel-slide:hover {
+    opacity: 1;
+    border-color: var(--accent-red);
+}
+
+.carousel-slide img {
     width: 100%;
     height: 100%;
+    min-height: 410px;
     object-fit: cover;
-    transition: transform 0.4s ease;
+    transition: transform 0.5s ease;
 }
 
-.news-card-main:hover img,
-.news-card-side:hover .side-img-wrapper img {
-    transform: scale(1.03);
+.carousel-slide:hover img {
+    transform: scale(1.04);
 }
 
-.news-overlay {
+.slide-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(8,8,8,0.95) 15%, transparent 70%);
+    background: linear-gradient(to top, rgba(8, 8, 8, 0.94) 18%, rgba(8, 8, 8, 0.35) 62%, transparent 100%);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 2rem;
+    padding: 1.8rem;
+}
+
+.slide-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 0.6rem;
     color: #FFFFFF;
 }
 
-.news-overlay h3 {
+.slide-overlay h3 {
     font-family: var(--font-display);
-    font-size: 2.2rem;
+    font-size: 1.75rem;
     font-style: italic;
-    margin: 0.6rem 0;
+    line-height: 1.1;
+    color: #FFFFFF;
+    margin-bottom: 0.5rem;
 }
 
-.news-card-side {
-    background-color: var(--bg-surface);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.side-img-wrapper {
-    position: relative;
-    height: 220px;
-    overflow: hidden;
-}
-
-.side-img-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-}
-
-.floating-badge {
-    position: absolute;
-    top: 1rem;
-    left: 1rem;
-    z-index: 2;
-}
-
-.side-content {
-    padding: 1.5rem;
-}
-
-.side-content h3 {
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-style: italic;
-    margin: 0.5rem 0;
-}
-
-.side-content p, .time-text {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
+.slide-overlay p {
+    font-size: 0.88rem;
+    color: #D4D4D8;
+    max-width: 95%;
 }
 
 /* 7. TABELA DO CAMPEONATO */
@@ -726,6 +726,7 @@ a {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    margin-bottom: 0.8rem;
 }
 
 .nat {
@@ -734,7 +735,6 @@ a {
     color: var(--text-secondary);
     letter-spacing: 1px;
 }
-
 
 .card-redbull .nat,
 .card-redbull .big-number { color: #4D6BFF; }
@@ -745,18 +745,21 @@ a {
 .card-mclaren .nat,
 .card-mclaren .big-number { color: var(--color-mclaren); }
 
-.driver-card:hover .big-number {
-    color: var(--accent-red);
+.driver-photo-wrap {
+    width: 100%;
+    height: 290px;
+    overflow: hidden;
+    background-color: #161616;
+    border-radius: 4px;
+    margin-bottom: 1rem;
 }
 
 .driver-photo {
     width: 100%;
-    height: 240px;
+    height: 100%;
     object-fit: cover;
-    object-position: top center;
-    margin: 1rem 0;
-    filter: contrast(1.05);
-    transition: transform 0.3s ease;
+    object-position: center 18%;
+    transition: transform 0.35s ease;
 }
 
 .driver-card:hover .driver-photo {
@@ -1190,7 +1193,9 @@ a {
 @media (max-width: 900px) {
     .nav-links { display: none; }
     .hero { flex-direction: column; align-items: flex-start; gap: 2rem; }
-    .news-grid, .split-section, .curiosities-section, .contact-card {
+    .carousel-slide { flex: 0 0 85%; }
+    .carousel-slide:not(.active) { flex: 0 0 85%; }
+    .split-section, .curiosities-section, .contact-card {
         grid-template-columns: 1fr;
     }
     .form-row { grid-template-columns: 1fr; }

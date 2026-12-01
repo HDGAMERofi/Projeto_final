@@ -111,32 +111,73 @@
                 </div>
             </div>
 
-            <div class="news-grid">
-                <!-- Slide 1 -->
-                <article class="news-card-main carousel-slide active">
-                    <img src="img/carrossel-largada.jpg" alt="Carros de Fórmula 1 alinhados no grid de largada antes da corrida">
-                    <div class="news-overlay">
-                        <div class="news-meta">
-                            <span class="badge-red">PADDOCK</span>
-                            <span>TEMPORADA 2026</span>
+            <div class="carousel-viewport">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Slide 1 -->
+                    <article class="carousel-slide active">
+                        <img src="img/carrossel-largada.jpg" alt="Carros de Fórmula 1 alinhados no grid de largada antes da corrida">
+                        <div class="slide-overlay">
+                            <div class="slide-meta">
+                                <span class="badge-red">PADDOCK</span>
+                                <span>TEMPORADA 2026</span>
+                            </div>
+                            <h3>Kimi Antonelli Faz História e Conquista o Título aos 20 Anos</h3>
+                            <p>Jovem estrela da Mercedes garante o campeonato mundial com atuação dominante e abre nova era na categoria.</p>
                         </div>
-                        <h3>Disputa Milimétrica pelo Campeonato</h3>
-                        <p>As principais equipes trazem atualizações aerodinâmicas decisivas para a reta final.</p>
-                    </div>
-                </article>
+                    </article>
 
-                <!-- Slide 2 -->
-                <article class="news-card-side carousel-slide">
-                    <div class="side-img-wrapper">
-                        <span class="badge-red floating-badge">BOXES</span>
+                    <!-- Slide 2 -->
+                    <article class="carousel-slide">
                         <img src="img/carrossel-pitstop.jpg" alt="Mecânicos realizando troca rápida de pneus durante um pit stop">
-                    </div>
-                    <div class="side-content">
-                        <span class="time-text">ESTRATÉGIA</span>
-                        <h3>A Precisão dos Pit Stops</h3>
-                        <p>Como equipes trocam quatro pneus em menos de 2 segundos sob pressão extrema.</p>
-                    </div>
-                </article>
+                        <div class="slide-overlay">
+                            <div class="slide-meta">
+                                <span class="badge-red">BOXES</span>
+                                <span>ESTRATÉGIA</span>
+                            </div>
+                            <h3>A Precisão dos Pit Stops sob Pressão Máxima</h3>
+                            <p>Como as equipes trocam quatro pneus em menos de 2 segundos para ganhar posição no undercut.</p>
+                        </div>
+                    </article>
+
+                    <!-- Slide 3 -->
+                    <article class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1504817343863-5092a923803e?auto=format&fit=crop&w=1000&q=80" alt="Carro de Fórmula 1 em alta velocidade">
+                        <div class="slide-overlay">
+                            <div class="slide-meta">
+                                <span class="badge-red">CONSTRUTORES</span>
+                                <span>RETA FINAL</span>
+                            </div>
+                            <h3>Ferrari Assume a Vice-Liderança com Dupla de Peso</h3>
+                            <p>Leclerc e Hamilton somam pontos decisivos e levam a disputa dos construtores até Abu Dhabi.</p>
+                        </div>
+                    </article>
+
+                    <!-- Slide 4 -->
+                    <article class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1000&q=80" alt="Cockpit e telemetria">
+                        <div class="slide-overlay">
+                            <div class="slide-meta">
+                                <span class="badge-red">TECNOLOGIA</span>
+                                <span>REGULAMENTO 2026</span>
+                            </div>
+                            <h3>Modo Overtake e Aerodinâmica Ativa Multiplicam Ultrapassagens</h3>
+                            <p>Asas móveis e potência elétrica de 350 kW transformam a estratégia nas retas de Yas Marina.</p>
+                        </div>
+                    </article>
+
+                    <!-- Slide 5 -->
+                    <article class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&w=1000&q=80" alt="Largada noturna na Fórmula 1">
+                        <div class="slide-overlay">
+                            <div class="slide-meta">
+                                <span class="badge-red">ENCERRAMENTO</span>
+                                <span>ABU DHABI</span>
+                            </div>
+                            <h3>Equipes Trazem Pacotes Aerodinâmicos Finais para Yas Marina</h3>
+                            <p>Última etapa do calendário servirá como laboratório de pista para o desenvolvimento da próxima temporada.</p>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 
@@ -277,7 +318,9 @@
                         <span class="nat">NED</span>
                         <span class="big-number">03</span>
                     </div>
-                    <img src="img/verstappen-redbull.jpg" alt="Foto de Max Verstappen" class="driver-photo">
+                    <div class="driver-photo-wrap">
+                        <img src="img/verstappen-redbull.jpg" alt="Foto de Max Verstappen" class="driver-photo">
+                    </div>
                     <span class="team-line bg-redbull"></span>
                     <p class="first-name">MAX</p>
                     <h3 class="last-name">VERSTAPPEN</h3>
@@ -291,7 +334,9 @@
                         <span class="nat">MON</span>
                         <span class="big-number">16</span>
                     </div>
-                    <img src="img/leclerc-ferrari.jpg" alt="Foto de Charles Leclerc" class="driver-photo">
+                    <div class="driver-photo-wrap">
+                        <img src="img/leclerc-ferrari.jpg" alt="Foto de Charles Leclerc" class="driver-photo">
+                    </div>
                     <span class="team-line bg-ferrari"></span>
                     <p class="first-name">CHARLES</p>
                     <h3 class="last-name">LECLERC</h3>
@@ -305,7 +350,9 @@
                         <span class="nat">GBR</span>
                         <span class="big-number">44</span>
                     </div>
-                    <img src="img/hamilton-mercedes.jpg" alt="Foto de Lewis Hamilton" class="driver-photo">
+                    <div class="driver-photo-wrap">
+                        <img src="img/hamilton-mercedes.jpg" alt="Foto de Lewis Hamilton" class="driver-photo">
+                    </div>
                     <span class="team-line bg-ferrari"></span>
                     <p class="first-name">LEWIS</p>
                     <h3 class="last-name">HAMILTON</h3>
@@ -319,7 +366,9 @@
                         <span class="nat">GBR</span>
                         <span class="big-number">01</span>
                     </div>
-                    <img src="img/norris-mclaren.jpg" alt="Foto de Lando Norris" class="driver-photo">
+                    <div class="driver-photo-wrap">
+                        <img src="img/norris-mclaren.jpg" alt="Foto de Lando Norris" class="driver-photo">
+                    </div>
                     <span class="team-line bg-mclaren"></span>
                     <p class="first-name">LANDO</p>
                     <h3 class="last-name">NORRIS</h3>

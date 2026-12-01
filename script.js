@@ -111,26 +111,64 @@ document.addEventListener('DOMContentLoaded', () => {
     atualizarProximoGP();
     setInterval(atualizarProximoGP, 1000);
 
+
     // 3. CARROSSEL DE DESTAQUES
+    const track = document.getElementById('carouselTrack');
     const slides = document.querySelectorAll('.carousel-slide');
     const btnAnterior = document.getElementById('btn-anterior');
     const btnProximo = document.getElementById('btn-proximo');
     let slideAtual = 0;
+    let intervaloCarrossel;
 
-    function atualizarDestaqueSlide(indice) {
-        if (slides.length === 0) return;
+    function atualizarCarrossel(indice) {
+        if (!track || slides.length === 0) return;
         slideAtual = (indice + slides.length) % slides.length;
 
         slides.forEach((slide, i) => {
             slide.classList.toggle('active', i === slideAtual);
-            // Dá um destaque visual no slide selecionado
-            slide.style.borderColor = i === slideAtual ? 'var(--accent-red)' : '';
         });
+
+        // Calcula quanto deslocar para o card ativo ficar alinhado à esquerda
+        // enquanto a borda do próximo aparece na direita
+        const deslocamento = slides[slideAtual].offsetLeft;
+        track.style.transform = `translateX(-${deslocamento}px)`;
     }
 
-    if (btnAnterior && btnProximo) {
-        btnAnterior.addEventListener('click', () => atualizarDestaqueSlide(slideAtual - 1));
-        btnProximo.addEventListener('click', () => atualizarDestaqueSlide(slideAtual + 1));
+    function iniciarAutoPlay() {
+        clearInterval(intervaloCarrossel);
+        intervaloCarrossel = setInterval(() => {
+            atualizarCarrossel(slideAtual + 1);
+        }, 6000);
+    }
+
+    if (btnAnterior && btnProximo && slides.length > 0) {
+        btnAnterior.addEventListener('click', () => {
+            atualizarCarrossel(slideAtual - 1);
+            iniciarAutoPlay();
+        });
+
+        btnProximo.addEventListener('click', () => {
+            atualizarCarrossel(slideAtual + 1);
+            iniciarAutoPlay();
+        });
+
+        // Clicar diretamente em um card lateral também traz ele para o destaque
+        slides.forEach((slide, index) => {
+            slide.addEventListener('click', () => {
+                atualizarCarrossel(index);
+                iniciarAutoPlay();
+            });
+        });
+
+        // Pausa a rotação automática quando o mouse passa em cima
+        track.addEventListener('mouseenter', () => clearInterval(intervaloCarrossel));
+        track.addEventListener('mouseleave', iniciarAutoPlay);
+
+        // Recalcula o alinhamento se a janela for redimensionada
+        window.addEventListener('resize', () => atualizarCarrossel(slideAtual));
+
+        atualizarCarrossel(0);
+        iniciarAutoPlay();
     }
 
     // 4. TABELA DO CAMPEONATO
