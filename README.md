@@ -50,17 +50,17 @@ A interface combina a estética do automobilismo moderno com diretrizes de contr
 
 ```text
 f1-apex/
-├── index.html                   # Estrutura principal do portal
-├── style.css                    # Estilização, temas e responsividade
-├── script.js                    # Interatividade, filtros, timer e acessibilidade
-├── README.md                    # Documentação do projeto
+├── index.html
+├── style.css
+├── script.js
+├── README.md
 └── img/
-    ├── carrossel-largada.jpg    # Capa e Slide 1 do carrossel
-    ├── carrossel-pitstop.jpg    # Slide 2 e seção de tecnologia
-    ├── carrossel-ferrari.jpg    # Slide 3 do carrossel
-    ├── carrossel-tecnologia.jpg # Slide 4 do carrossel
-    ├── carrossel-abudhabi.jpg   # Slide 5 do carrossel
-    ├── verstappen-redbull.jpg   # Foto do piloto Max Verstappen
-    ├── leclerc-ferrari.jpg      # Foto do piloto Charles Leclerc
-    ├── hamilton-mercedes.jpg    # Foto do piloto Lewis Hamilton
-    └── norris-mclaren.jpg       # Foto do piloto Lando Norris
+    ├── carrossel-largada.jpg
+    ├── carrossel-pitstop.jpg
+    ├── carrossel-ferrari.jpg
+    ├── carrossel-tecnologia.jpg
+    ├── carrossel-abudhabi.jpg
+    ├── verstappen-redbull.jpg
+    ├── leclerc-ferrari.jpg 
+    ├── hamilton-mercedes.jpg
+    └── norris-mclaren.jpg
