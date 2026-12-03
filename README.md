@@ -1,52 +1,66 @@
-# F1 Apex — Portal de Fórmula 1
+# F1 Apex — Portal Informativo de Fórmula 1 (Temporada 2026)
 
-Projeto desenvolvido para a disciplina de Desenvolvimento de Interfaces (CEUB - 2/2026). A ideia foi criar um portal informativo sobre a temporada 2026 de Fórmula 1, reunindo notícias, classificação, grid de pilotos, equipes e explicações técnicas da categoria.
-
----
-
-## Como o projeto foi construído
-
-### 1. Protótipo no Figma e Identidade Visual
-Antes de ir para o código, montei o layout no Figma para definir a cara do site. Escolhi uma estética inspirada nas transmissões oficiais de automobilismo:
-* **Cores:** Fundo escuro (`#080808` e `#111111`) para lembrar asfalto e fibra de carbono, combinado com vermelho (`#E60000`) nos destaques e botões. Também usei as cores oficiais das equipes (laranja da McLaren, vermelho da Ferrari, azul da Red Bull e verde-água da Mercedes) nos detalhes das tabelas e cartões.
-* **Tipografia:** Usei a fonte *Barlow Condensed* em itálico para os títulos grandes (passando sensação de velocidade) e a *Inter* para os textos corridos, facilitando a leitura.
-
-### 2. Estruturação em HTML5 (Versão 1)
-Na primeira etapa do código (`index.html`), foquei apenas na estrutura semântica, sem estilização:
-* Dividi a página usando tags semânticas (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>` e `<footer>`).
-* Organizei o conteúdo em blocos: cabeçalho com controles de acessibilidade, capa principal com contagem regressiva para o próximo GP, faixa de notícias, carrossel de destaques, tabela do campeonato, grid de pilotos com barra de pesquisa, lista de equipes, glossário técnico de 2026 (Modo Overtake, Aerodinâmica Ativa X-Mode/Z-Mode, Undercut e compostos Pirelli), formulário de contato e área de login.
-* Adicionei atributos `alt` em todas as imagens e `aria-label` nas seções e botões para melhorar a navegação por leitores de tela.
-
-### 3. Estilização e Acessibilidade com CSS3 (Versão 2)
-Com a estrutura pronta, criei o arquivo `style.css` para deixar o site fiel ao protótipo do Figma e atender aos critérios de acessibilidade (WCAG):
-* **Layout e Responsividade:** Usei CSS Grid e Flexbox para alinhar os cartões de pilotos, a tabela dividida do campeonato e a grade assimétrica de notícias, adaptando tudo para telas menores com `@media (max-width: 900px)`.
-* **Ajustes Visuais:** Configurei `object-fit: cover` com `object-position: top center` nas fotos dos pilotos para não cortar os rostos, e apliquei um degradê escuro na imagem da seção de tecnologia para garantir que o texto branco ficasse legível.
-* **Animação do Ticker:** Fiz a faixa vermelha de notícias rodar da direita para a esquerda usando `@keyframes` no CSS, pausando automaticamente quando o usuário passa o mouse por cima (`:hover`).
-* **Temas e Fontes:** Criei variáveis CSS (`:root` e `[data-theme="light"]`) para permitir a troca entre modo escuro e modo claro, além de preparar a variável `--base-size` para o aumento e diminuição de fonte (`A+` e `A-`).
-
-### 4. Interatividade com JavaScript (Próxima Etapa - Versão 3)
-Com o HTML e o CSS validados, a próxima etapa (`script.js`) é dar funcionalidade aos controles da tela: alternar a tabela entre Pilotos e Construtores, ativar os botões de modo claro/escuro e tamanho de fonte, filtrar os cartões de pilotos na barra de pesquisa, navegar pelos slides do carrossel e validar os formulários.
-
-### 5. Correção de Erros e Ajustes Finos (Apos Versão 3)
+O **F1 Apex** é um portal web interativo dedicado à Fórmula 1, desenvolvido como projeto final da disciplina de **Desenvolvimento de Interfaces — CEUB (2/2026)**. O site reúne notícias do paddock, contagem regressiva ao vivo para os Grandes Prêmios, classificação atualizada, perfis de pilotos e equipes, além de explicações técnicas sobre o regulamento de 2026.
 
 ---
 
-### Como rodar o projeto
-Baixe ou clone este repositório.
+## Funcionalidades e Recursos
 
-Abra o arquivo index.html diretamente em qualquer navegador (Chrome, Edge, Firefox) ou use a extensão Live Server no VS Code.
-
-Autor: Henrique Dantas Leal Ferreira
-
-Curso / Instituição: CEUB — 2/2026
+- **Contagem Regressiva Dinâmica (Próximo GP):** Relógio atualizado em tempo real (dias, horas e minutos) apontando para o **GP de Abu Dhabi (Yas Marina • 06 DEZ)**, com troca automática de etapa conforme o calendário.
+- **Acessibilidade Completa (WCAG):**
+  - Controles no cabeçalho para diminuir (`A-`), resetar (`A`) e aumentar (`A+`) o tamanho da tipografia.
+  - Alternância entre **Modo Escuro (padrão)**, **Modo Claro** e **Modo Alto Contraste** (preto, branco e amarelo).
+  - Persistência das preferências do usuário via `localStorage`.
+- **Faixa de Notícias Rápidas (News Ticker):** Barra contínua com manchetes da temporada e pausa automática ao passar o cursor.
+- **Carrossel Deslizante de Destaques:** Navegação entre 5 matérias atuais da temporada 2026 com prévia lateral, botões (`← Anterior` / `Próximo →`) e rotação automática.
+- **Tabela do Campeonato Interativa:** Alternância instantânea entre a classificação de **Pilotos** e **Equipes (Construtores)**.
+- **Busca em Tempo Real:** Filtro instantâneo nos cartões de pilotos e construtoras conforme o usuário digita.
+- **Tecnologia da F1:** Cartões explicativos sobre o *Modo Overtake*, *Aerodinâmica Ativa (X-Mode e Z-Mode)*, estratégia de *Undercut* e *Compostos de Pneus Pirelli*.
+- **Rádio Paddock & Área do Fã:** Formulário de contato com feedback imediato e área de acesso com abas para **Entrar**, **Registrar-se** e recuperação de senha.
 
 ---
 
-## Estrutura de Pastas
+## Identidade Visual e Paleta de Cores
+
+A interface combina a estética do automobilismo moderno com diretrizes de contraste e legibilidade:
+
+| Elemento / Tema | Cor | Código Hex |
+| :--- | :--- | :--- |
+| Fundo Principal (Dark) | Preto Carbono | `#080808` |
+| Superfícies / Cartões | Grafite Escuro | `#111111` / `#18181B` |
+| Destaque Principal | Vermelho Motorsport | `#E60000` |
+| Alto Contraste | Preto / Branco / Amarelo | `#000000` / `#FFFFFF` / `#FFFF00` |
+| Scuderia Ferrari | Vermelho | `#E60000` |
+| McLaren F1 Team | Laranja Papaya | `#FF8000` |
+| Oracle Red Bull Racing | Azul | `#1E41FF` / `#4D6BFF` |
+| Mercedes-AMG Petronas | Verde-água | `#00D2BE` |
+
+---
+
+## Tecnologias Utilizadas
+
+- **HTML5:** Estrutura semântica e acessível (`aria-label`, `role`, hierarquia de títulos).
+- **CSS3:** Variáveis CSS (`:root`), Flexbox, CSS Grid, animações (`@keyframes`), responsividade e temas dinâmicos (`data-theme`).
+- **JavaScript (Vanilla ES6+):** Manipulação do DOM, contagem regressiva com `Date`, filtros em tempo real, carrossel deslizante, abas interativas e `localStorage`.
+- **Google Fonts:** *Barlow Condensed* (títulos e números) e *Inter* (textos e tabelas).
+
+---
+
+## Estrutura de Arquivos
 
 ```text
-/
-├── index.html        # Estrutura principal da página
-├── style.css         # Estilização, variáveis de tema, responsividade e animações
-├── script.js         # Interatividade (em desenvolvimento - V3)
-└── img/              # Imagens dos pilotos e destaques da temporada
+f1-apex/
+├── index.html                   # Estrutura principal do portal
+├── style.css                    # Estilização, temas e responsividade
+├── script.js                    # Interatividade, filtros, timer e acessibilidade
+├── README.md                    # Documentação do projeto
+└── img/
+    ├── carrossel-largada.jpg    # Capa e Slide 1 do carrossel
+    ├── carrossel-pitstop.jpg    # Slide 2 e seção de tecnologia
+    ├── carrossel-ferrari.jpg    # Slide 3 do carrossel
+    ├── carrossel-tecnologia.jpg # Slide 4 do carrossel
+    ├── carrossel-abudhabi.jpg   # Slide 5 do carrossel
+    ├── verstappen-redbull.jpg   # Foto do piloto Max Verstappen
+    ├── leclerc-ferrari.jpg      # Foto do piloto Charles Leclerc
+    ├── hamilton-mercedes.jpg    # Foto do piloto Lewis Hamilton
+    └── norris-mclaren.jpg       # Foto do piloto Lando Norris
